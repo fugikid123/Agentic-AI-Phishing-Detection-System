@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Phishing Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="/static/css/variables.css?v=6" rel="stylesheet">
+  <link href="/static/css/hero.css?v=6" rel="stylesheet">
+  <link href="/static/css/prompt.css?v=6" rel="stylesheet">
+  <link href="/static/css/score-legend.css?v=6" rel="stylesheet">
+  <link href="/static/css/results.css?v=6" rel="stylesheet">
+  <link href="/static/css/trace.css?v=6" rel="stylesheet">
+  <link href="/static/css/components.css?v=6" rel="stylesheet">
+  <link href="/static/css/responsive.css?v=6" rel="stylesheet">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%2352c41a'/><stop offset='1' stop-color='%23ff4d4f'/></linearGradient></defs><path d='M32 4l20 8v14c0 13-8.8 25.3-20 30-11.2-4.7-20-17-20-30V12l20-8z' fill='url(%23g)'/><path d='M32 16v22' stroke='%23fff' stroke-width='4' stroke-linecap='round'/><circle cx='32' cy='44' r='3' fill='%23fff'/></svg>" type="image/svg+xml">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🛡️ AI Phishing Detector</h1>
+      <p class="hero-subtitle">Ask me to analyze any suspicious message, email, or text for phishing attempts</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- AI Prompt Interface -->
+    <section class="prompt-section">
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div class="ai-avatar">🤖</div>
+          <div class="ai-info">
+            <h2>AI Security Assistant</h2>
+            <span class="status-indicator" id="modelBias">Ready to analyze</span>
+          </div>
+        </div>
+        
+        <div class="prompt-input-container">
+          <textarea 
+            id="aiPrompt" 
+            placeholder="Paste a suspicious email, message, or text here and I'll analyze it for phishing attempts..."
+            rows="6"
+          ></textarea>
+          <div class="prompt-actions">
+            <button id="analyzeBtn" class="primary-btn">
+              <span class="btn-icon">🔍</span>
+              Analyze Message
+            </button>
+            <button id="seedBtn" class="secondary-btn">
+              <span class="btn-icon">⚡</span>
+              Quick Example
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Score Legend -->
+    <section class="score-legend-section">
+      <div class="score-legend-card">
+        <h3>AI Risk Assessment Scale</h3>
+        <div class="legend-container">
+          <div class="legend-item">
+            <div class="legend-color safe"></div>
+            <div class="legend-info">
+              <span class="legend-label">Safe</span>
+              <span class="legend-range">0-40%</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color warning"></div>
+            <div class="legend-info">
+              <span class="legend-label">Suspicious</span>
+              <span class="legend-range">40-70%</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color danger"></div>
+            <div class="legend-info">
+              <span class="legend-label">High Risk</span>
+              <span class="legend-range">70-100%</span>
+            </div>
+          </div>
+        </div>
+        <p class="legend-description">
+          Our AI analyzes multiple factors including suspicious links, urgency language, sender verification, and content patterns to determine phishing risk.
+        </p>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+      <div class="results-header">
+        <div class="results-title">
+          <h2>Analysis Results</h2>
+          <div class="results-count" id="resultsCount">0 messages analyzed</div>
+        </div>
+        <button id="refreshBtn" class="refresh-btn">
+          <span class="btn-icon">🔄</span>
+          Refresh
+        </button>
+      </div>
+      <div id="list" class="results-list"></div>
+    </section>
+
+    <!-- AI Trace panel -->
+    <section class="trace-section" id="traceCard">
+      <div class="trace-header">
+        <h3>AI Decision Log</h3>
+        <button class="toggle-btn" id="toggleTrace">Hide Details</button>
+      </div>
+      <div id="traceView" class="trace-view"></div>
+    </section>
+  </main>
+
+  <!-- Email Modal -->
+  <div id="emailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalSubject">Email Subject</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="email-header">
+          <div class="email-from">
+            <strong>From:</strong> <span id="modalFrom"></span>
+          </div>
+          <div class="email-date">
+            <strong>Date:</strong> <span id="modalDate"></span>
+          </div>
+        </div>
+        <div class="email-content" id="modalContent">
+          <!-- Email body content will be inserted here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn" id="modalLabelPhishing">
+          <span>🏷️</span> Create Phishing Label
+        </button>
+        <button class="modal-action-btn" id="modalMarkSpam">
+          <span>🚫</span> Mark as Spam
+        </button>
+        <button class="modal-action-btn" id="modalMoveTrash">
+          <span>🗑️</span> Move to Trash
+        </button>
+        <button class="modal-action-btn secondary" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load modular JavaScript -->
+  <script type="module" src="/static/js/main.js?v=6"></script>
+</body>
+</html>

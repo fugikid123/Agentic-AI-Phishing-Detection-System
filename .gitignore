@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.toast
+.lucid
+.replit
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials and sensitive data
+gmail_credentials.json
+gmail_state.json
+gmail_token.json
+phish_demo.db
+.env
+
+# Trusted sources local state
+trusted_sources.json

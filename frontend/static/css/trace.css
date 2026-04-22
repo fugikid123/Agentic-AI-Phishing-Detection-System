@@ -1,0 +1,64 @@
+/* Trace Section */
+.trace-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.trace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--line);
+}
+
+.trace-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--ink);
+}
+
+.trace-view {
+  max-height: 300px;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.2);
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  padding: 1rem;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.trace-line { 
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1); 
+  padding: 0.5rem 0; 
+  color: var(--muted);
+}
+
+.trace-line:last-child {
+  border-bottom: none;
+}
+
+#traceCard.collapsed .trace-view { 
+  display: none; 
+}
